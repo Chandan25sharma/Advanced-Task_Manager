@@ -1,17 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
-import { Plus, Users, Calendar} from 'lucide-react';
-import { RootState, AppDispatch } from '../redux/store';
-import { fetchProjects } from '../redux/projectSlice';
-import { logout } from '../redux/authSlice';
-import CreateProjectModal from '../components/CreateProjectModal';
-import LoadingSpinner from '../components/LoadingSpinner';
+import { Calendar, Plus, Users } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import CreateProjectModal from "../components/CreateProjectModal";
+import LoadingSpinner from "../components/LoadingSpinner";
+import { logout } from "../redux/authSlice";
+import { fetchProjects } from "../redux/projectSlice";
+import { AppDispatch, RootState } from "../redux/store";
 
 const Dashboard: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { projects, isLoading } = useSelector((state: RootState) => state.projects as { projects: any[]; isLoading: boolean });
-  const { user } = useSelector((state: RootState) => state.auth as { user: { username: string } | null });
+  const { projects, isLoading } = useSelector(
+    (state: RootState) =>
+      state.projects as { projects: any[]; isLoading: boolean }
+  );
+  const { user } = useSelector(
+    (state: RootState) => state.auth as { user: { username: string } | null }
+  );
   const [showCreateModal, setShowCreateModal] = useState(false);
 
   useEffect(() => {
@@ -36,7 +41,9 @@ const Dashboard: React.FC = () => {
               <h1 className="text-2xl font-bold text-gray-900">Task Manager</h1>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-700">Welcome, {user?.username}</span>
+              <span className="text-sm text-gray-700">
+                Welcome, {user?.username}
+              </span>
               <Link
                 to="/profile"
                 className="text-sm text-primary-600 hover:text-primary-500"
@@ -80,7 +87,9 @@ const Dashboard: React.FC = () => {
               <div className="mx-auto h-24 w-24 bg-gray-100 rounded-full flex items-center justify-center">
                 <Users className="h-12 w-12 text-gray-400" />
               </div>
-              <h3 className="mt-4 text-lg font-medium text-gray-900">No projects yet</h3>
+              <h3 className="mt-4 text-lg font-medium text-gray-900">
+                No projects yet
+              </h3>
               <p className="mt-2 text-gray-500">
                 Get started by creating your first project
               </p>
@@ -108,13 +117,13 @@ const Dashboard: React.FC = () => {
                       {project.memberDetails?.length || 0} members
                     </span>
                   </div>
-                  
+
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">
                     {project.name}
                   </h3>
-                  
+
                   <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                    {project.description || 'No description'}
+                    {project.description || "No description"}
                   </p>
 
                   {project.taskStats && (
@@ -125,18 +134,23 @@ const Dashboard: React.FC = () => {
                           {project.taskStats.total}
                         </span>
                       </div>
-                      
+
                       <div className="bg-gray-200 rounded-full h-2">
                         <div
                           className="bg-green-500 rounded-full h-2 transition-all"
                           style={{
-                            width: project.taskStats.total > 0 
-                              ? `${(project.taskStats.done / project.taskStats.total) * 100}%`
-                              : '0%'
+                            width:
+                              project.taskStats.total > 0
+                                ? `${
+                                    (project.taskStats.done /
+                                      project.taskStats.total) *
+                                    100
+                                  }%`
+                                : "0%",
                           }}
                         />
                       </div>
-                      
+
                       <div className="flex justify-between text-xs text-gray-500">
                         <span>{project.taskStats.done} completed</span>
                         <span>{project.taskStats.inProgress} in progress</span>
